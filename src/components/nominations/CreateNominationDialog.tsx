@@ -88,7 +88,7 @@ export async function uploadScopeDocument(file: File): Promise<{ path: string; n
   return { path, name: file.name };
 }
 
-const UNIDADES_FIXAS = ["Bravo", "Deep Blue", "Cidade de Vitória"];
+const UNIDADES_FIXAS = ["Bravo", "Deep Blue", "Cidade de Vitória", "Constellation Brava"];
 // Funções que entram na lista mesmo sem ninguém no Planejamento de Embarque ainda (pedido dela,
 // 2026-11-12: futuras contratações).
 // 2026-11-18: + Técnico de Segurança.
@@ -102,7 +102,11 @@ const FUNCOES_FIXAS = [
   "Supervisor de Pintura",
 ];
 // BSPs cadastradas manualmente por unidade (pedido dela, 2026-10-30: SEMCO / Deep Blue).
-const BSPS_FIXAS_POR_UNIDADE: Record<string, string[]> = { "Deep Blue": ["26-894-02"] };
+// 2026-11-30: Constellation Brava, BSP 26-877 (cliente Constellation).
+const BSPS_FIXAS_POR_UNIDADE: Record<string, string[]> = {
+  "Deep Blue": ["26-894-02"],
+  "Constellation Brava": ["26-877"],
+};
 
 // Dados de referência do formulário — um só lugar pra não duplicar as mesmas consultas entre
 // quem usa este diálogo (Solicitante e Logística).
