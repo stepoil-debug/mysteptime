@@ -88,7 +88,7 @@ export async function uploadScopeDocument(file: File): Promise<{ path: string; n
   return { path, name: file.name };
 }
 
-const UNIDADES_FIXAS = ["Bravo", "Deep Blue"];
+const UNIDADES_FIXAS = ["Bravo", "Deep Blue", "Cidade de Vitória"];
 // Funções que entram na lista mesmo sem ninguém no Planejamento de Embarque ainda (pedido dela,
 // 2026-11-12: futuras contratações).
 // 2026-11-18: + Técnico de Segurança.
