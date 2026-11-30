@@ -215,6 +215,33 @@ export function MoNecessidadeBack({ linhas, planejado, semanas, planejamento, ho
               </tbody>
             </table>
           </div>
+          <div className="space-y-2 rounded border bg-muted/40 p-3 text-xs leading-relaxed">
+            <p className="font-semibold">Como ler este quadro</p>
+            <p>
+              Cada linha é uma função. Os números são do <b>dia mais crítico</b> da função no período
+              escolhido (o dia em que ela mais precisa de gente), mostrado em <b>Pico em</b>. Assim você
+              vê a pior situação, e não uma média que esconde a falta.
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li><b>Necessidade:</b> quantas pessoas da função o planejamento de M.O pede nesse dia (mesmo número do Detalhamento – Planejado acima).</li>
+              <li><b>Apontadas:</b> quantas já estão a bordo nesse dia pelo Planejamento de Embarque (entre embarque e desembarque, ou programadas para embarcar).</li>
+              <li><b>Falta fixos</b> <span className="rounded bg-red-100 px-1 text-red-700">vermelho</span>: Necessidade − Apontadas. Vagas a bordo ainda sem ninguém.</li>
+              <li><b>Back nec.:</b> quantas pessoas são precisas para render quem está embarcado. É 1 back por posição (regime 1x1), por isso é igual à Necessidade.</li>
+              <li><b>Cobertura:</b> quantas pessoas da função estão livres nesse dia e podem ser o back: status Disponível (stand-by), Na Base (aguardando) ou Programado, sem estar a bordo, de folga ou de férias.</li>
+              <li><b>Back pendente</b> <span className="rounded bg-amber-100 px-1 text-amber-700">amarelo</span>: Back nec. − Cobertura. Rendições ainda sem pessoa definida.</li>
+              <li><b>Quem pode cobrir:</b> os nomes contados em Cobertura.</li>
+            </ul>
+            <p>
+              <b>Selo acima da tabela:</b> "Pendência: X fixos + Y back" quando faltam vagas a bordo;
+              "Fixos completos · Y back pendente" quando a bordo está completo e só falta rendição.
+            </p>
+            <p>
+              <b>Gráfico:</b> em cada semana, a barra da esquerda é a necessidade (verde = apontadas,
+              vermelho = falta fixos) e a da direita é o back (azul = com cobertura, laranja = pendente).
+              A linha preta é a necessidade total. A barra soma o pico de cada função naquela semana.
+              Use o seletor "Detalhe" para ver o período todo ou uma semana específica.
+            </p>
+          </div>
         </div>
       )}
     </Card>
