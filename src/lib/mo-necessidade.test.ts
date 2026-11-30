@@ -49,6 +49,17 @@ describe("necessidade x back", () => {
     expect(r.nomesCobertura).toEqual(["B1", "D1", "P1"]);
   });
 
+  it("período usa o pico (dia mais crítico), não a média", () => {
+    const d2 = ["2026-11-29", "2026-11-30", "2026-12-01"];
+    const pessoas = pessoasPorFuncaoNosDias([p("D1", "Disponível")], d2, hoje);
+    const [r] = necessidadeDaSemana(
+      [{ chave: "SOLDADOR", funcao: "SOLDADOR", porDia: new Map([["2026-11-29", 2], ["2026-11-30", 57], ["2026-12-01", 0]]) }],
+      pessoas,
+      d2,
+    );
+    expect(r).toMatchObject({ picoEm: "2026-11-30", necessidade: 57, apontadas: 0, faltaFixos: 57, cobertura: 1, backPendente: 56 });
+  });
+
   it("programado a bordo no dia não cobre back", () => {
     const linhas = [p("P1", "Programado", { programado_1: "2026-11-28", duracao_embarque_dias: 14 })];
     const pessoas = pessoasPorFuncaoNosDias(linhas, dias, hoje);
