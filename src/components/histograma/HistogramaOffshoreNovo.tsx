@@ -198,6 +198,7 @@ import {
 import { KpiValue } from "@/components/KpiValue";
 import { ProximosEventosCard } from "@/components/histograma/ProximosEventosCard";
 import { DrakeSyncLogList } from "@/components/histograma/DrakeSyncLogList";
+import { HistogramaPlanejamentoTab } from "@/components/histograma/HistogramaPlanejamentoTab";
 import { selectAllPages } from "@/lib/supabasePaginate";
 import {
   criarBuscaFotoDoDia,
@@ -472,7 +473,19 @@ function HistogramaOffshoreNovoContent({
         )}
         {canSeePlanejamento && (
           <TabsContent value="planejamento" className="mt-4">
-            <PlanejamentoEmbarqueTab />
+            {/* Sub-aba "Histograma Planejamento" (pedido dela, 2026-11-19). */}
+            <Tabs defaultValue="lista">
+              <TabsList>
+                <TabsTrigger value="lista">Planejamento de Embarque</TabsTrigger>
+                <TabsTrigger value="histograma">Histograma Planejamento</TabsTrigger>
+              </TabsList>
+              <TabsContent value="lista" className="mt-4">
+                <PlanejamentoEmbarqueTab />
+              </TabsContent>
+              <TabsContent value="histograma" className="mt-4">
+                <HistogramaPlanejamentoTab />
+              </TabsContent>
+            </Tabs>
           </TabsContent>
         )}
         {canSeeMo && (
