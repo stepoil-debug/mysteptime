@@ -2,7 +2,9 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { useSearch } from "@tanstack/react-router";
 import { DrakePobTodayCard } from "./DrakePobTodayCard";
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { loadXLSX } from "@/lib/xlsx-lazy";
+import { loadXLSX, loadXLSXStyle } from "@/lib/xlsx-lazy";
+import { planilhaColoridaComCabecalho } from "@/lib/reportHeaderColorido";
+import { trechosDoHistograma } from "@/lib/histograma-relatorio-periodos";
 import { notify } from "@/lib/notify";
 import { planilhaComCabecalho } from "@/lib/reportHeader";
 import { useAuth } from "@/hooks/useAuth";
@@ -146,6 +148,7 @@ import {
   bspOptionsHistograma,
   embarcouNoFiltroUnidadeBsp,
   periodoForaDoFiltroUnidadeBsp,
+  periodoNoFiltroUnidadeBsp,
   chaveBsp,
   bspDoPeriodo,
   normalizeUnidadeOperacional,
@@ -3106,6 +3109,59 @@ function HistogramaTab({
     [visibleColaboradores],
   );
 
+  // Relatório da grade (pedido dela, 2026-11-30): mesmo visual do relatório do Planejamento de
+  // Embarque; uma linha por trecho seguido de dias no mesmo status (e mesma unidade/BSP) dentro
+  // do De/Até, só dos colaboradores que a grade está mostrando. Filtros de Status e de
+  // Unidade/BSP valem também pras linhas (trecho de outro status/lugar não sai).
+  const exportarHistograma = async () => {
+    const fmt = (iso: string) => iso.split("-").reverse().join("/");
+    const lugarAtivo = unidadeFilter.length > 0 || bspFilter.length > 0;
+    const rows = [...visibleColaboradores]
+      .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+      .flatMap((c) =>
+        trechosDoHistograma(periodosByColaborador.get(c.id) ?? [], gridDates)
+          .filter((t) => statusFilter.length === 0 || statusFilter.includes(t.status))
+          .filter(
+            (t) =>
+              !lugarAtivo ||
+              (!t.unidade && !t.bsp) ||
+              periodoNoFiltroUnidadeBsp(
+                { unidade_operacional: t.unidade, bsp: t.bsp, centro_de_custo: null },
+                unidadeFilter,
+                bspFilter,
+                unidadeCanonMap,
+              ),
+          )
+          .map((t) => ({
+            Colaborador: c.nome,
+            BSP: t.bsp ?? "—",
+            Unidade: t.unidade ?? "—",
+            Função:
+              resolverFuncaoEmbarque(
+                c.id,
+                t.inicio,
+                embarquesByColaboradorId,
+                c.funcao || c.funcao_operacao,
+              ) || "—",
+            Status: STATUS_LABEL[t.status],
+            Período: `${fmt(t.inicio)} a ${fmt(t.fim)}`,
+          })),
+      );
+    if (rows.length === 0) {
+      notify.error("Nenhum registro pra exportar com os filtros atuais.");
+      return;
+    }
+    const XLSX = await loadXLSXStyle();
+    const ws = await planilhaColoridaComCabecalho(
+      rows,
+      `Relatório do Histograma Offshore — ${fmt(gridDe)} a ${fmt(gridAte)}`,
+    );
+    ws["!cols"] = [{ wch: 36 }, { wch: 12 }, { wch: 28 }, { wch: 28 }, { wch: 22 }, { wch: 26 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Histograma Offshore");
+    XLSX.writeFile(wb, `histograma_offshore_${gridDe}_a_${gridAte}.xlsx`);
+  };
+
   const toggleStatusFilter = (t: ComputedStatus) => {
     const active = statusFilter.includes(t);
     setStatusFilter(active ? statusFilter.filter((s) => s !== t) : [...statusFilter, t]);
@@ -3212,6 +3268,16 @@ function HistogramaTab({
                 onChange={(v) => setStatusFilter(v as ComputedStatus[])}
               />
             </div>
+            <Button
+              size="sm"
+              variant="outline"
+              className="h-8"
+              onClick={exportarHistograma}
+              disabled={gridDates.length === 0}
+            >
+              <Download className="mr-1.5 h-3.5 w-3.5" />
+              Exportar
+            </Button>
           </>
         ) : (
           <>
