@@ -99,6 +99,7 @@ const FUNCOES_FIXAS = [
   "Coordenador",
   "Técnico de Segurança",
   "Eletricista",
+  "Supervisor de Pintura",
 ];
 // BSPs cadastradas manualmente por unidade (pedido dela, 2026-10-30: SEMCO / Deep Blue).
 const BSPS_FIXAS_POR_UNIDADE: Record<string, string[]> = { "Deep Blue": ["26-894-02"] };

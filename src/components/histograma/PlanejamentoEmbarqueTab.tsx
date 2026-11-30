@@ -1901,6 +1901,18 @@ export function PlanejamentoEmbarqueTab() {
       return;
     }
     const ws = await planilhaColoridaComCabecalho(rows, "Relatório de Planejamento de Embarque");
+    // Colaborador novo (mesmo critério do selo "Novo" da tela, < 2 meses) sai com a linha
+    // inteira pintada de amarelo, sem coluna extra (pedido dela, 2026-11-30). Dados começam na
+    // linha 3 (1 = título, 2 = cabeçalho).
+    const nCols = Object.keys(rows[0]).length;
+    linhas.forEach((r, i) => {
+      if (!isColaboradorNovo(primeiraVezPorNome.get(normalizarNomePlanejamento(r.nome)))) return;
+      for (let c = 0; c < nCols; c++) {
+        const ref = XLSX.utils.encode_cell({ r: i + 2, c });
+        const cell = ws[ref] ?? (ws[ref] = { t: "s", v: "" });
+        cell.s = { ...(cell.s ?? {}), fill: { patternType: "solid", fgColor: { rgb: "FFFF00" } } };
+      }
+    });
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Planejamento de Embarque");
     XLSX.writeFile(wb, `planejamento_embarque_${todayStr()}.xlsx`);
