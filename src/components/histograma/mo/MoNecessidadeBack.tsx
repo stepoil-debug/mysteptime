@@ -79,7 +79,7 @@ export function MoNecessidadeBack({ linhas, planejado, semanas, planejamento, ho
     const ddmm = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
     return {
       rotulo: PERIODO,
-      titulo: `Período do filtro (${ddmm(diasPeriodo[0])} a ${ddmm(diasPeriodo[diasPeriodo.length - 1])}, ${diasPeriodo.length} dias)`,
+      titulo: `Período do filtro, pico (${ddmm(diasPeriodo[0])} a ${ddmm(diasPeriodo[diasPeriodo.length - 1])}, ${diasPeriodo.length} dias)`,
       funcoes: fs,
       faltaFixos: soma('faltaFixos'),
       backPendente: soma('backPendente'),
@@ -98,9 +98,10 @@ export function MoNecessidadeBack({ linhas, planejado, semanas, planejamento, ho
       <div>
         <h3 className="text-sm font-semibold">NECESSIDADE DE MÃO DE OBRA x BACK</h3>
         <p className="text-xs text-muted-foreground">
-          Por semana (média dos dias). Barra da esquerda: necessidade = apontadas a bordo + falta de
+          Por semana, no pico: para cada função vale o dia mais crítico (maior necessidade) e quem
+          está apontado/livre nesse dia; a barra soma os picos das funções. Barra da esquerda: necessidade = apontadas a bordo + falta de
           fixos. Barra da direita: back necessário (1 por posição) = com cobertura (Disponível, Na Base
-          ou Programado livres no dia) + pendente. O detalhe abaixo mostra, por padrão, a média diária do período do filtro De/Até (de hoje em diante); clique numa semana para ver só ela.
+          ou Programado livres no dia) + pendente. O detalhe abaixo mostra, por padrão, o pico de cada função no período do filtro De/Até (de hoje em diante); clique numa semana para ver só ela.
         </p>
       </div>
       <ChartContainer config={config} className="aspect-auto h-[320px] w-full">
@@ -179,6 +180,7 @@ export function MoNecessidadeBack({ linhas, planejado, semanas, planejamento, ho
               <thead className="sticky top-0 bg-muted">
                 <tr>
                   <th className="px-2 py-1 text-left">Função</th>
+                  <th className="px-2 py-1">Pico em</th>
                   <th className="px-2 py-1">Necessidade</th>
                   <th className="px-2 py-1">Apontadas</th>
                   <th className="px-2 py-1">Falta fixos</th>
@@ -192,6 +194,9 @@ export function MoNecessidadeBack({ linhas, planejado, semanas, planejamento, ho
                 {atual.funcoes.map((f) => (
                   <tr key={f.funcao} className="border-t">
                     <td className="px-2 py-1 font-medium">{f.funcao}</td>
+                    <td className="px-2 py-1 text-center tabular-nums">
+                      {`${f.picoEm.slice(8, 10)}/${f.picoEm.slice(5, 7)}`}
+                    </td>
                     <td className="px-2 py-1 text-center tabular-nums">{f.necessidade}</td>
                     <td className="px-2 py-1 text-center tabular-nums">{f.apontadas}</td>
                     <td className={`px-2 py-1 text-center font-bold tabular-nums ${f.faltaFixos ? "bg-red-100 text-red-700" : "text-muted-foreground"}`}>

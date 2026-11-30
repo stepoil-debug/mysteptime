@@ -70,20 +70,23 @@ export function pessoasPorFuncaoNosDias(
 
 export interface NecessidadeFuncao {
   funcao: string;
+  /** Dia mais crítico do período (yyyy-mm-dd). */
+  picoEm: string;
   necessidade: number;
   apontadas: number;
   faltaFixos: number;
   backNecessario: number;
   cobertura: number;
   backPendente: number;
-  /** Nomes que podem cobrir back em algum dia da semana. */
+  /** Nomes que podem cobrir back no dia do pico. */
   nomesCobertura: string[];
 }
 
-const media = (v: number[]) =>
-  v.length ? Math.floor(v.reduce((s, x) => s + x, 0) / v.length + 0.5 + 1e-9) : 0;
-
-/** Médias da semana (arredondadas) por função. Só funções com necessidade > 0. */
+/**
+ * Pico do período por função (2026-11-30: média escondia a falta real).
+ * Dia mais crítico = maior necessidade; empate → maior falta (fixos + back) → dia mais cedo.
+ * Apontadas/cobertura/nomes são os desse mesmo dia. Só funções com necessidade > 0.
+ */
 export function necessidadeDaSemana(
   funcoes: { chave: string; funcao: string; porDia: Map<string, number> | undefined }[],
   pessoas: Map<string, Map<string, PessoasDia>>,
@@ -91,22 +94,29 @@ export function necessidadeDaSemana(
 ): NecessidadeFuncao[] {
   const out: NecessidadeFuncao[] = [];
   for (const f of funcoes) {
-    const necessidade = media(dias.map((d) => f.porDia?.get(d) ?? 0));
-    if (necessidade <= 0) continue;
     const p = pessoas.get(f.chave);
-    const apontadas = media(dias.map((d) => p?.get(d)?.apontadas.length ?? 0));
-    const cobertura = media(dias.map((d) => p?.get(d)?.cobertura.length ?? 0));
-    const nomes = new Set<string>();
-    dias.forEach((d) => p?.get(d)?.cobertura.forEach((n) => nomes.add(n)));
+    let melhor: { d: string; n: number; a: number; c: number; falta: number } | null = null;
+    for (const d of dias) {
+      const n = Math.round(f.porDia?.get(d) ?? 0);
+      if (n <= 0) continue;
+      const a = p?.get(d)?.apontadas.length ?? 0;
+      const c = p?.get(d)?.cobertura.length ?? 0;
+      const falta = Math.max(0, n - a) + Math.max(0, n - c);
+      if (!melhor || n > melhor.n || (n === melhor.n && falta > melhor.falta))
+        melhor = { d, n, a, c, falta };
+    }
+    if (!melhor) continue;
+    const { d: picoEm, n: necessidade, a: apontadas, c: cobertura } = melhor;
     out.push({
       funcao: f.funcao,
+      picoEm,
       necessidade,
       apontadas,
       faltaFixos: Math.max(0, necessidade - apontadas),
       backNecessario: necessidade,
       cobertura,
       backPendente: Math.max(0, necessidade - cobertura),
-      nomesCobertura: Array.from(nomes).sort((a, b) => a.localeCompare(b, "pt-BR")),
+      nomesCobertura: [...(p?.get(picoEm)?.cobertura ?? [])].sort((a, b) => a.localeCompare(b, "pt-BR")),
     });
   }
   return out.sort((a, b) => a.funcao.localeCompare(b.funcao, "pt-BR"));
