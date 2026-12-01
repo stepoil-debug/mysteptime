@@ -700,8 +700,7 @@ export function DetalhamentoPlanejadoSection({
       <MoNecessidadeBack
         linhas={linhas}
         planejado={planejado}
-        semanas={semanas}
-        planejamento={planejamento}
+        disponivel={disponivel}
         hoje={hoje}
         dias={diasDiario}
       />
