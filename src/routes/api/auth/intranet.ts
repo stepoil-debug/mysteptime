@@ -77,7 +77,7 @@ export const Route = createFileRoute("/api/auth/intranet")({
           let matched: { id: string; email?: string; banned_until?: string | null } | null = null;
           for (let page = 1; page <= 20; page++) {
             const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage: 1000 });
-            if (error) return failure(503, "Diretório do Mysteptime indisponível.");
+            if (error) return failure(503, "Diretório da Logística de Pessoal indisponível.");
             matched = (data.users ?? []).find((user) => user.email?.trim().toLowerCase() === email) ?? null;
             if (matched || (data.users ?? []).length < 1000) break;
           }
@@ -90,13 +90,13 @@ export const Route = createFileRoute("/api/auth/intranet")({
               email_confirm: true,
               user_metadata: { full_name: identity.name || email, step_one_user_id: identity.step_one_user_id },
             });
-            if (createError || !created.user) return failure(503, "Não foi possível criar o acesso ao Mysteptime.");
+            if (createError || !created.user) return failure(503, "Não foi possível criar o acesso à Logística de Pessoal.");
             matched = { id: created.user.id, email };
             await supabaseAdmin.from("profiles").upsert({ id: matched.id, email, full_name: identity.name || email });
             await supabaseAdmin.from("user_roles").insert({ user_id: matched.id, role: "pending" });
           }
           if (matched.banned_until && new Date(matched.banned_until).getTime() > Date.now()) {
-            return failure(403, "Conta do Mysteptime bloqueada.");
+            return failure(403, "Conta da Logística de Pessoal bloqueada.");
           }
 
           // No automatic signup or privilege assignment. Admin.generateLink

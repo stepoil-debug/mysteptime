@@ -67,7 +67,7 @@ export const adminCreateUser = createServerFn({ method: "POST" })
       const lines = [
         `Olá, ${data.fullName}!`,
         "",
-        "Uma conta foi criada para você no My Step Time.",
+        "Uma conta foi criada para você no Logística de Pessoal.",
         "",
         `Acesse: ${loginUrl}`,
         `E-mail de login: ${data.email}`,
@@ -75,7 +75,7 @@ export const adminCreateUser = createServerFn({ method: "POST" })
         "",
         "Por segurança, troque a senha no primeiro acesso.",
       ];
-      const subject = "Bem-vindo(a) ao My Step Time";
+      const subject = "Bem-vindo(a) ao Logística de Pessoal";
       const { loadResendConfig, sendResendHtml } = await import("@/lib/emailSettings.server");
       const cfg = await loadResendConfig(context.supabase);
       if (cfg) {

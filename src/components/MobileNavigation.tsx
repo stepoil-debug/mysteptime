@@ -17,7 +17,7 @@ export function MobileNavigation({ items, pathname }: { items: NavigationItem[];
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="flex w-[min(85vw,360px)] flex-col" aria-describedby={undefined}>
-        <SheetHeader><SheetTitle>My Step Time</SheetTitle></SheetHeader>
+        <SheetHeader><SheetTitle>Logística de Pessoal</SheetTitle></SheetHeader>
         <nav aria-label="Módulos" className="mt-4 min-h-0 flex-1 space-y-1 overflow-y-auto">
           {items.map((item) => {
             const active = item.exact ? pathname === item.to : pathname.startsWith(item.to);
