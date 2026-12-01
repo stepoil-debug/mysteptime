@@ -526,7 +526,8 @@ function Users() {
       const [{ data: profiles }, { data: roles }] = await Promise.all([
         // perfil ainda não está nos tipos gerados (coluna nova); cast local, mesmo padrão já
         // usado em must_change_password.
-        (supabase as any).from("profiles").select("id, full_name, email, perfil"),
+        // desligado_em: usuário desligado (login bloqueado) não aparece; o histórico fica no banco.
+        (supabase as any).from("profiles").select("id, full_name, email, perfil").is("desligado_em", null),
         supabase.from("user_roles").select("user_id, role, id"),
       ]);
       return (profiles ?? []).map((p: any) => ({ ...p, role: roles?.find((r) => r.user_id === p.id)?.role ?? "pending", roleId: roles?.find((r) => r.user_id === p.id)?.id }));
