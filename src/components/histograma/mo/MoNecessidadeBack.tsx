@@ -86,13 +86,14 @@ export function MoNecessidadeBack({ linhas, planejado, disponivel, semanas, plan
         // Dia de maior planejado; empate → o de menor disponível (pior caso).
         if (!melhor || p > melhor.p || (p === melhor.p && v < melhor.v)) melhor = { d, p, v };
       }
-      if (melhor && melhor.p > melhor.v)
-        out.push({ funcao: l.funcao, pico: melhor.p, picoEm: melhor.d, disponivel: melhor.v, falta: melhor.p - melhor.v });
+      if (melhor)
+        out.push({ funcao: l.funcao, pico: melhor.p, picoEm: melhor.d, disponivel: melhor.v, falta: Math.max(0, melhor.p - melhor.v) });
     }
     return out.sort((a, b) => b.falta - a.falta || a.funcao.localeCompare(b.funcao, "pt-BR"));
   }, [linhas, planejado, disponivel, diasPeriodo]);
   const totalFalta = faltas.reduce((s, f) => s + f.falta, 0);
-  const maiorFalta = faltas[0]?.falta ?? 0;
+  const maiorFalta = faltas[0]?.falta || 1;
+  const comFalta = faltas.filter((f) => f.falta > 0).length;
 
   if (!porSemana.length && !diasPeriodo.length) return null;
 
@@ -163,7 +164,7 @@ export function MoNecessidadeBack({ linhas, planejado, disponivel, semanas, plan
                 <h4 className="text-sm font-semibold">Onde falta gente no pico</h4>
                 <p className="text-xs text-muted-foreground">
                   <b>Pico</b>: maior M.O planejada da função num dia do período ·{" "}
-                  <b>Disponível</b>: coluna M.O Disponível nesse dia · <b>Falta</b> = Pico − Disponível
+                  <b>Disponível</b>: coluna M.O Disponível nesse dia · <b>Falta</b> = Pico − Disponível (0 = completo)
                 </p>
               </div>
               <div className="flex gap-2">
@@ -172,7 +173,7 @@ export function MoNecessidadeBack({ linhas, planejado, disponivel, semanas, plan
                   <p className="text-[10px] uppercase tracking-wide text-red-700/80">pessoas faltando</p>
                 </div>
                 <div className="rounded-lg border bg-muted/50 px-3 py-1.5 text-center">
-                  <p className="text-lg font-bold leading-tight tabular-nums">{faltas.length}</p>
+                  <p className="text-lg font-bold leading-tight tabular-nums">{comFalta}</p>
                   <p className="text-[10px] uppercase tracking-wide text-muted-foreground">funções com falta</p>
                 </div>
               </div>
@@ -180,7 +181,7 @@ export function MoNecessidadeBack({ linhas, planejado, disponivel, semanas, plan
 
             {faltas.length === 0 ? (
               <p className="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">
-                Nenhuma função com falta no pico deste período.
+                Nenhuma função com M.O planejada neste período.
               </p>
             ) : (
               <div className="overflow-auto rounded-lg border">
@@ -204,11 +205,15 @@ export function MoNecessidadeBack({ linhas, planejado, disponivel, semanas, plan
                         <td className="px-4 py-2 text-right tabular-nums">{f.disponivel}</td>
                         <td className="px-4 py-2">
                           <div className="flex items-center gap-2">
-                            <span className="w-8 text-right font-bold tabular-nums text-red-700">{f.falta}</span>
-                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-red-100">
-                              <div className="h-full rounded-full bg-red-500"
-                                style={{ width: `${Math.max(4, (f.falta / maiorFalta) * 100)}%` }} />
-                            </div>
+                            <span className={`w-8 text-right font-bold tabular-nums ${f.falta ? "text-red-700" : "text-green-700"}`}>{f.falta}</span>
+                            {f.falta > 0 ? (
+                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-red-100">
+                                <div className="h-full rounded-full bg-red-500"
+                                  style={{ width: `${Math.max(4, (f.falta / maiorFalta) * 100)}%` }} />
+                              </div>
+                            ) : (
+                              <span className="text-[11px] text-green-700">completo</span>
+                            )}
                           </div>
                         </td>
                       </tr>
