@@ -48,7 +48,7 @@ function RhSmsLayout() {
           <div className="flex min-w-0 items-center gap-4">
             <BrandLogo className="h-9 w-auto shrink-0 sm:h-11" />
             <div className="hidden items-center gap-2 sm:flex">
-              <p className="text-base font-semibold text-white/90">My Step Time</p>
+              <p className="text-base font-semibold text-white/90">Logística de Pessoal</p>
               <span className="text-white/30">|</span>
               <p className="text-sm text-white/70">{SUBTITLE[role ?? ""] ?? "Validação de Nomeações"}</p>
             </div>

@@ -11,7 +11,7 @@ import logoUrl from "@/assets/Logo - STEP.png";
 const MARGEM = 14;
 const TOPO_CONTEUDO = 50;
 const DISCLAIMER =
-  "Simulação baseada nos custos lançados no My Step Time. Valores estimados, sujeitos a variação.";
+  "Simulação baseada nos custos lançados no Logística de Pessoal. Valores estimados, sujeitos a variação.";
 
 // jsPDF usa fonte WinAnsi, que não tem seta; troca pra texto simples.
 function texto(s: string): string {

@@ -97,9 +97,9 @@ export const sendTestEmail = createServerFn({ method: "POST" })
     if (mailFlowConfigured()) {
       await sendMailFlow({
         to: data.to,
-        subject: "Teste de envio — My Step Time",
-        html: "<p>Olá!</p><p>Este é um e-mail de teste do <strong>My Step Time</strong>, enviado pela caixa noreply. Se você recebeu, os avisos por e-mail estão prontos para uso.</p>",
-        text: "Olá! Este é um e-mail de teste do My Step Time, enviado pela caixa noreply. Se você recebeu, os avisos por e-mail estão prontos para uso.",
+        subject: "Teste de envio — Logística de Pessoal",
+        html: "<p>Olá!</p><p>Este é um e-mail de teste do <strong>Logística de Pessoal</strong>, enviado pela caixa noreply. Se você recebeu, os avisos por e-mail estão prontos para uso.</p>",
+        text: "Olá! Este é um e-mail de teste do Logística de Pessoal, enviado pela caixa noreply. Se você recebeu, os avisos por e-mail estão prontos para uso.",
       });
       const patch = {
         validation_status: "verified",
@@ -115,9 +115,9 @@ export const sendTestEmail = createServerFn({ method: "POST" })
     await sendResendHtml(
       { apiKey, from },
       data.to,
-      "Teste de envio — My Step Time",
-      "<p>Olá!</p><p>Este é um e-mail de teste do <strong>My Step Time</strong>. Se você recebeu, os avisos por e-mail estão prontos para uso.</p>",
-      "Olá! Este é um e-mail de teste do My Step Time. Se você recebeu, os avisos por e-mail estão prontos para uso.",
+      "Teste de envio — Logística de Pessoal",
+      "<p>Olá!</p><p>Este é um e-mail de teste do <strong>Logística de Pessoal</strong>. Se você recebeu, os avisos por e-mail estão prontos para uso.</p>",
+      "Olá! Este é um e-mail de teste do Logística de Pessoal. Se você recebeu, os avisos por e-mail estão prontos para uso.",
     );
     const patch = {
       validation_status: "verified",

@@ -20,7 +20,7 @@ function intranetLogin(): Promise<void> {
   window.history.replaceState(window.history.state, "", window.location.pathname);
   attempt = (async () => {
     if (!/^[0-9a-f]{64}$/.test(ticket)) {
-      throw new Error("O acesso temporário da Intranet é inválido ou já expirou. Abra o card do Mysteptime de novo.");
+      throw new Error("O acesso temporário da Intranet é inválido ou já expirou. Abra o card da Logística de Pessoal de novo.");
     }
     const response = await fetch(`${import.meta.env.BASE_URL}api/auth/intranet`, {
       method: "POST",
@@ -35,7 +35,7 @@ function intranetLogin(): Promise<void> {
     }
     // A sessão é emitida pelo Supabase Auth para o usuário real.
     const { error: authError } = await supabase.auth.verifyOtp({ token_hash: data.tokenHash, type: "magiclink" });
-    if (authError) throw new Error("A autenticação do Mysteptime não pôde ser concluída.");
+    if (authError) throw new Error("A autenticação da Logística de Pessoal não pôde ser concluída.");
     window.location.replace(import.meta.env.BASE_URL);
   })();
   return attempt;
@@ -56,7 +56,7 @@ function IntranetAuthPage() {
     <main className="flex min-h-screen items-center justify-center bg-[#0e1c38] px-6 text-white">
       <section className="w-full max-w-lg rounded-2xl border border-white/10 bg-white/5 p-8 text-center shadow-xl" aria-live="polite">
         <ShieldCheck className="mx-auto mb-4 h-9 w-9 text-sky-400" aria-hidden="true" />
-        <h1 className="text-2xl font-bold">Mysteptime — Acesso STEP One</h1>
+        <h1 className="text-2xl font-bold">Logística de Pessoal — Acesso STEP One</h1>
         {error ? (
           <>
             <p className="mt-4 text-sm text-rose-200">{error}</p>

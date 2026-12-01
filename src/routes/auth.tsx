@@ -53,7 +53,7 @@ function AuthPage() {
         <section className="w-full max-w-md rounded-2xl border border-white/10 bg-white/5 p-8 text-center shadow-xl">
           <h1 className="text-2xl font-bold">STEP TIME HUB</h1>
           <p className="mt-4 text-sm text-slate-300">
-            O acesso ao Mysteptime é realizado pela Intranet STEP One, com a identidade corporativa.
+            O acesso à Logística de Pessoal é realizado pela Intranet STEP One, com a identidade corporativa.
           </p>
           <a
             href="https://intranet.step-og.com/intranet/offshore/mysteptime"
@@ -214,7 +214,7 @@ function ForgotPassword() {
     );
   }
   if (sent) {
-    return <p className="mt-3 text-center text-xs text-slate-300">Se o e-mail tiver acesso ao Mysteptime, você receberá um link da caixa noreply em instantes. Confira também o lixo eletrônico.</p>;
+    return <p className="mt-3 text-center text-xs text-slate-300">Se o e-mail tiver acesso à Logística de Pessoal, você receberá um link da caixa noreply em instantes. Confira também o lixo eletrônico.</p>;
   }
   return (
     <form

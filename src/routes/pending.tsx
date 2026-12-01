@@ -26,7 +26,7 @@ function Pending() {
         </div>
         <h1 className="mt-4 text-xl font-semibold">Aguardando liberação dos módulos</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Seu acesso ao Mysteptime foi criado, mas ainda não há módulos liberados para você.
+          Seu acesso à Logística de Pessoal foi criado, mas ainda não há módulos liberados para você.
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
           Solicite ao <b>setor Offshore</b> a liberação dos módulos que você precisa usar.

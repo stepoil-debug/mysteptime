@@ -56,10 +56,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "My Step Time" },
+      { title: "Logística de Pessoal" },
       { name: "description", content: "Gestão logística de pessoal offshore." },
-      { property: "og:title", content: "My Step Time" },
-      { name: "twitter:title", content: "My Step Time" },
+      { property: "og:title", content: "Logística de Pessoal" },
+      { name: "twitter:title", content: "Logística de Pessoal" },
       { property: "og:description", content: "Gestão logística de pessoal offshore." },
       { name: "twitter:description", content: "Gestão logística de pessoal offshore." },
       { property: "og:image", content: "https://mysteptime.vercel.app/mysteptime/og-image.webp" },
