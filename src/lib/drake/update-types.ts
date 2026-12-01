@@ -268,9 +268,9 @@ export const DRAKE_ERROR_MESSAGES: Record<string, string> = {
   [DRAKE_BROWSER_SESSION_NOT_AUTHENTICATED]:
     "O login no Drake não produziu uma sessão autenticada.",
   [MYSTEPTIME_AUTOMATION_CREDENTIALS_MISSING]:
-    "As credenciais da conta de automação do MyStepTime não estão configuradas.",
+    "As credenciais da conta de automação da Logística de Pessoal não estão configuradas.",
   [MYSTEPTIME_AUTOMATION_LOGIN_FAILED]:
-    "Não foi possível entrar no MyStepTime com a conta de automação.",
+    "Não foi possível entrar na Logística de Pessoal com a conta de automação.",
   [MYSTEPTIME_AUTOMATION_INTERACTIVE_AUTH_REQUIRED]:
     "A conta de automação exige uma etapa adicional de autenticação.",
 };

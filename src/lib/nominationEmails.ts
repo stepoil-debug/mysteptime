@@ -202,7 +202,7 @@ export async function notifyStageAdvance(nomination: Nomination, stage: Nominati
       nomination,
       detalhesLabel: respostas.length > 0 ? "Período e validações" : "Período",
       detalhes: [...(observacao ? [observacao] : []), `Período: ${periodo}`, ...respostas].join(" • "),
-      rodapeTexto: "Este é um alerta automático do My Step Time referente ao andamento de uma nomeação.",
+      rodapeTexto: "Este é um alerta automático do Logística de Pessoal referente ao andamento de uma nomeação.",
     });
   } catch (err) {
     console.warn("Falha ao enviar e-mail de nomeação (aviso, não bloqueia a atualização):", err);
@@ -233,7 +233,7 @@ export async function notifyAptitudeDivergence(
         ? "Corrigida no Drake e reenviada para nova validação do RH."
         : divergenceText,
       rodapeTexto: resolved
-        ? "Este é um alerta automático do My Step Time."
+        ? "Este é um alerta automático do Logística de Pessoal."
         : 'Corrija no Drake e clique em "Marcar como corrigido" para reenviar para validação.',
     });
   } catch (err) {
@@ -258,7 +258,7 @@ export async function notifyCancellation(nomination: Nomination, reason: string 
       nomination,
       detalhesLabel: "Motivo",
       detalhes: reason ?? "Não informado",
-      rodapeTexto: "Este é um alerta automático do My Step Time.",
+      rodapeTexto: "Este é um alerta automático do Logística de Pessoal.",
     });
   } catch (err) {
     console.warn("Falha ao enviar e-mail de cancelamento (aviso, não bloqueia):", err);
@@ -281,7 +281,7 @@ export async function notifyRefusal(nomination: Nomination, reason: string | nul
       nomination,
       detalhesLabel: "Motivo da recusa",
       detalhes: reason ?? "Não informado",
-      rodapeTexto: "A solicitação foi descartada automaticamente. Este é um alerta automático do My Step Time.",
+      rodapeTexto: "A solicitação foi descartada automaticamente. Este é um alerta automático do Logística de Pessoal.",
     });
   } catch (err) {
     console.warn("Falha ao enviar e-mail de recusa (aviso, não bloqueia):", err);
@@ -306,7 +306,7 @@ export async function notifyQualityRejection(nomination: Nomination, reason: str
       detalhesLabel: "Motivo",
       detalhes: [reason, nomination.weld_type ? `Tipo de solda: ${nomination.weld_type}` : null]
         .filter((l): l is string => !!l).join(" — ") || "Não informado",
-      rodapeTexto: "Este é um alerta automático do My Step Time.",
+      rodapeTexto: "Este é um alerta automático do Logística de Pessoal.",
     });
   } catch (err) {
     console.warn("Falha ao enviar e-mail de reprovação de qualidade (aviso, não bloqueia):", err);
@@ -366,7 +366,7 @@ export async function notifyRequestCreated(nominations: Nomination[]): Promise<v
       nomination: { ...first, funcao: funcoes },
       detalhesLabel: "Funções solicitadas",
       detalhes: [`Funções: ${funcoes}`, `Período: ${periodo}`].join(" • "),
-      rodapeTexto: "Este é um alerta automático do My Step Time referente a uma nova solicitação de nomeação.",
+      rodapeTexto: "Este é um alerta automático do Logística de Pessoal referente a uma nova solicitação de nomeação.",
     });
   } catch (err) {
     console.warn("Falha ao enviar e-mail de nova solicitação (aviso, não bloqueia):", err);

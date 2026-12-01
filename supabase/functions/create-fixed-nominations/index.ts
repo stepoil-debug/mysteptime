@@ -76,7 +76,7 @@ async function enviarEmailLogistica(
 <li><strong>Troca de turma:</strong> ${formatBr(troca)}</li>
 <li><strong>Período:</strong> ${periodo}</li>
 </ul>
-<p>Este é um alerta automático do My Step Time referente ao andamento de uma nomeação.</p>`;
+<p>Este é um alerta automático do Logística de Pessoal referente ao andamento de uma nomeação.</p>`;
   const text = `Solicitação de nomeação criada automaticamente (equipe fixa).\nFunção: ${nomination.funcao}\nUnidade: ${nomination.unidade}\nBSP: ${nomination.bsp}\nTroca de turma: ${formatBr(troca)}\nPeríodo: ${periodo}`;
 
   const assunto = `[Nomeações] Solicitação criada (equipe fixa) — ${nomination.funcao}`;
