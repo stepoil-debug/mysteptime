@@ -14,7 +14,7 @@ function renderAlert(v: Record<string, string>) {
   const positivo = /^Equipe Formada/i.test(v.TITULO_ALERTA ?? "");
   const cor = positivo ? "#16a34a" : "#f59e0b";
   const icone = positivo ? "✅" : "⚠️";
-  const cabecalho = positivo ? "Equipe Formada — My Step Time" : "Alerta de Nomeação — My Step Time";
+  const cabecalho = positivo ? "Equipe Formada — Logística de Pessoal" : "Alerta de Nomeação — Logística de Pessoal";
   const html = `<!doctype html><html><body style="margin:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:24px 0"><tr><td align="center">
 <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px">
