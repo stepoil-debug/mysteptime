@@ -701,6 +701,8 @@ export function DetalhamentoPlanejadoSection({
         linhas={linhas}
         planejado={planejado}
         disponivel={disponivel}
+        semanas={semanas}
+        planejamento={planejamento}
         hoje={hoje}
         dias={diasDiario}
       />
