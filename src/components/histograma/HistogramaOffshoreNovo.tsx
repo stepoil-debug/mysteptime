@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tansta
 import { loadXLSX, loadXLSXStyle } from "@/lib/xlsx-lazy";
 import { planilhaColoridaComCabecalho } from "@/lib/reportHeaderColorido";
 import { trechosDoHistograma } from "@/lib/histograma-relatorio-periodos";
+import { atividadesNoFormatoDrake } from "@/lib/histograma-relatorio-drake";
 import { notify } from "@/lib/notify";
 import { planilhaComCabecalho } from "@/lib/reportHeader";
 import { useAuth } from "@/hooks/useAuth";
@@ -3109,42 +3110,44 @@ function HistogramaTab({
     [visibleColaboradores],
   );
 
-  // Relatório da grade (pedido dela, 2026-11-30): mesmo visual do relatório do Planejamento de
-  // Embarque; uma linha por trecho seguido de dias no mesmo status (e mesma unidade/BSP) dentro
-  // do De/Até, só dos colaboradores que a grade está mostrando. Filtros de Status e de
-  // Unidade/BSP valem também pras linhas (trecho de outro status/lugar não sai).
+  // Relatório da grade no layout do relatório DRAKE (pedido 2026-12-04, substitui o de trechos
+  // por status de 2026-11-30): uma linha por atividade principal (Embarque / Trabalho Externo)
+  // com a coluna Atividade Extra (Hotel / Embarque Cancelado com datas) — regras em
+  // atividadesNoFormatoDrake. Só dos colaboradores que a grade mostra; filtro de Unidade/BSP
+  // vale também pras linhas.
   const exportarHistograma = async () => {
     const fmt = (iso: string) => iso.split("-").reverse().join("/");
     const lugarAtivo = unidadeFilter.length > 0 || bspFilter.length > 0;
     const rows = [...visibleColaboradores]
       .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
       .flatMap((c) =>
-        trechosDoHistograma(periodosByColaborador.get(c.id) ?? [], gridDates)
-          .filter((t) => statusFilter.length === 0 || statusFilter.includes(t.status))
+        atividadesNoFormatoDrake(trechosDoHistograma(periodosByColaborador.get(c.id) ?? [], gridDates))
           .filter(
-            (t) =>
+            (l) =>
               !lugarAtivo ||
-              (!t.unidade && !t.bsp) ||
+              (!l.unidade && !l.bsp) ||
               periodoNoFiltroUnidadeBsp(
-                { unidade_operacional: t.unidade, bsp: t.bsp, centro_de_custo: null },
+                { unidade_operacional: l.unidade, bsp: l.bsp, centro_de_custo: null },
                 unidadeFilter,
                 bspFilter,
                 unidadeCanonMap,
               ),
           )
-          .map((t) => ({
-            Colaborador: c.nome,
-            BSP: t.bsp ?? "—",
-            Unidade: t.unidade ?? "—",
-            Função:
-              resolverFuncaoEmbarque(
-                c.id,
-                t.inicio,
-                embarquesByColaboradorId,
-                c.funcao || c.funcao_operacao,
-              ) || "—",
-            Status: STATUS_LABEL[t.status],
-            Período: `${fmt(t.inicio)} a ${fmt(t.fim)}`,
+          .map((l) => ({
+            "EMPRESA DO TRABALHADOR": c.empresa ?? "",
+            "UNIDADE OPERACIONAL": l.unidade ?? "",
+            "CENTRO DE CUSTO": l.bsp ? (/^BSP/i.test(l.bsp) ? l.bsp : `BSP ${l.bsp.replace(/^-/, "")}`) : "",
+            MATRÍCULA: c.matricula ?? "",
+            TRABALHADOR: c.nome,
+            FUNÇÃO: c.funcao || c.funcao_operacao || "",
+            "ATIVIDADE PRINCIPAL": l.principal,
+            "ATIVIDADE EXTRA": l.extra,
+            "INÍCIO DA ATIVIDADE": fmt(l.inicio),
+            "TÉRMINO DA ATIVIDADE": fmt(l.fim),
+            "DIAS DA ATIVIDADE": l.dias,
+            "FUNÇÃO DE OPERAÇÃO DO TRABALHADOR":
+              resolverFuncaoEmbarque(c.id, l.inicio, embarquesByColaboradorId, c.funcao_operacao || c.funcao) || "",
+            OBSERVAÇÕES: "",
           })),
       );
     if (rows.length === 0) {
@@ -3156,7 +3159,7 @@ function HistogramaTab({
       rows,
       `Relatório do Histograma Offshore — ${fmt(gridDe)} a ${fmt(gridAte)}`,
     );
-    ws["!cols"] = [{ wch: 36 }, { wch: 12 }, { wch: 28 }, { wch: 28 }, { wch: 22 }, { wch: 26 }];
+    ws["!cols"] = [36, 28, 16, 11, 36, 28, 20, 34, 14, 14, 10, 34, 30].map((wch) => ({ wch }));
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Histograma Offshore");
     XLSX.writeFile(wb, `histograma_offshore_${gridDe}_a_${gridAte}.xlsx`);
