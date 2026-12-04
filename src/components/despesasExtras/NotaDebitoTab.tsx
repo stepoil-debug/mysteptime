@@ -37,6 +37,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRascunho, RascunhoAviso } from "@/hooks/useRascunho";
 import { SortableHead, useTableSort } from "@/components/SortableTableHead";
 import { type NotaDebito, type NotaDebitoItem, type NotaDebitoAnexo, SACADO_FIXO } from "@/lib/notasDebito";
+import { ativarComTeclado } from "@/lib/teclado";
 
 const BUCKET = "reembolsos-anexos";
 const TIPOS_ARQUIVO_ACEITOS = "application/pdf,image/jpeg,image/png,image/webp";
@@ -676,7 +677,7 @@ function NotaDebitoItensDialog({ nota, open, onOpenChange, onEditarCabecalho }: 
 // ─── Card mobile ─────────────────────────────────────────────────────────────
 function NotaDebitoCard({ n, onOpen }: { n: NotaDebito; onOpen: () => void }) {
   return (
-    <Card className="cursor-pointer space-y-1.5 p-3" onClick={onOpen}>
+    <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado} className="cursor-pointer space-y-1.5 p-3" onClick={onOpen}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-sm font-medium">{n.emitente_razao_social}</span>
         <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">{n.numero_fornecedor}</span>
@@ -832,7 +833,7 @@ export function NotaDebitoTab() {
               {filtradas.length === 0 ? (
                 <EmptyStateRow colSpan={7} icon={Receipt} title="Nenhuma nota de débito encontrada" />
               ) : filtradas.map((n) => (
-                <TableRow key={n.id} className="cursor-pointer" onClick={() => { setGerenciando(n); setGerenciarOpen(true); }}>
+                <TableRow role="button" tabIndex={0} onKeyDown={ativarComTeclado} key={n.id} className="cursor-pointer" onClick={() => { setGerenciando(n); setGerenciarOpen(true); }}>
                   <TableCell className="font-mono text-xs">{n.numero_fornecedor}</TableCell>
                   <TableCell>{n.emitente_razao_social}</TableCell>
                   <TableCell>{n.bsp}</TableCell>

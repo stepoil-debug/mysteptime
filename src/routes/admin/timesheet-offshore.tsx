@@ -39,6 +39,7 @@ import { pageTitle } from "@/lib/pageTitle";
 import { useAuth } from "@/hooks/useAuth";
 import { useRascunho, RascunhoAviso } from "@/hooks/useRascunho";
 import pdfExtractData from "@/data/pdfTimesheetExtract.json";
+import { ativarComTeclado } from "@/lib/teclado";
 
 export const Route = createFileRoute("/admin/timesheet-offshore")({ head: () => pageTitle("Timesheet Offshore"), component: TimesheetOffshore });
 
@@ -2024,7 +2025,7 @@ function EmbarqueTimesheetPanel({ embarque, colaborador, periodo, periodos, dias
         </div>
         <div className="space-y-1">
           {semanas.map((s) => (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={ativarComTeclado}
               key={s.id}
               className={cn("flex flex-wrap items-center gap-3 rounded border px-3 py-1.5 text-sm cursor-pointer", s.id === selectedSemanaId ? "border-primary bg-primary/5" : "border-border hover:bg-muted/40")}
               onClick={() => setSelectedSemanaId(s.id)}

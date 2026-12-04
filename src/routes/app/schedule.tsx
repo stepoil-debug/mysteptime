@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { notify } from "@/lib/notify";
 import { EmptyState } from "@/components/EmptyState";
 import { pageTitle } from "@/lib/pageTitle";
+import { ativarComTeclado } from "@/lib/teclado";
 
 export const Route = createFileRoute("/app/schedule")({ head: () => pageTitle("Agenda"), component: Schedule });
 
@@ -35,7 +36,7 @@ function Schedule() {
         <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground"><Bell className="h-4 w-4" />Notificações</h2>
         <div className="space-y-2">
           {(notifs ?? []).map((n) => (
-            <Card key={n.id} className={`p-3 ${!n.read ? "border-primary/40 bg-primary/5" : ""}`} onClick={() => !n.read && markRead.mutate(n.id)}>
+            <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado} key={n.id} className={`p-3 ${!n.read ? "border-primary/40 bg-primary/5" : ""}`} onClick={() => !n.read && markRead.mutate(n.id)}>
               <div className="flex items-start justify-between">
                 <div>
                   <div className="text-sm font-medium">{n.title}</div>

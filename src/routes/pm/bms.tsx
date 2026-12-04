@@ -19,6 +19,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Check, X, FileSpreadsheet, ChevronRight, History } from "lucide-react";
 import { type Bm, type BmLineMo, type BmLineLogistica, type BmLineMateriais, STATUS_LABELS, STATUS_TONE } from "@/lib/bm";
+import { ativarComTeclado } from "@/lib/teclado";
 
 // BMs para Aprovar virou uma aba dentro de /pm (ver PmHome em pm/index.tsx), junto das outras
 // — pedido dela pra unificar a navegação num só lugar. Essa rota continua existindo só pra não
@@ -158,7 +159,7 @@ export function PmBmsTab() {
           ) : (
             <div className="space-y-3">
               {bms.map((bm) => (
-                <Card key={bm.id} className="cursor-pointer p-4 transition-shadow hover:shadow-md" onClick={() => setSelected(bm)}>
+                <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado} key={bm.id} className="cursor-pointer p-4 transition-shadow hover:shadow-md" onClick={() => setSelected(bm)}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1">
                       <p className="text-sm font-semibold">{bm.client_name} — {bm.vessel}</p>
@@ -181,7 +182,7 @@ export function PmBmsTab() {
           ) : (
             <div className="space-y-3">
               {bmsHistorico.map((bm) => (
-                <Card key={bm.id} className="cursor-pointer p-4 transition-shadow hover:shadow-md" onClick={() => setHistoricoSelected(bm)}>
+                <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado} key={bm.id} className="cursor-pointer p-4 transition-shadow hover:shadow-md" onClick={() => setHistoricoSelected(bm)}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1">
                       <p className="text-sm font-semibold">{bm.client_name} — {bm.vessel}</p>

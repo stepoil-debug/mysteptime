@@ -149,6 +149,7 @@ import {
   bspOptionsPlanejamento,
 } from "@/components/histograma/PlanejamentoEmbarqueTab";
 import { StringMultiCombobox } from "@/components/histograma/HistogramaOffshoreNovo";
+import { ativarComTeclado } from "@/lib/teclado";
 
 // Unidades/BSPs fixas pedidas por ela pro formulário de Transporte, sempre disponíveis mesmo
 // sem nenhum registro correspondente ainda em Planejamento de Embarque (fonte normal dessas
@@ -481,7 +482,7 @@ function TripCard({
   onDuplicate?: () => void;
 }) {
   return (
-    <Card
+    <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado}
       className={cn(
         "cursor-pointer p-3 hover:border-primary/40 transition border-l-4",
         STATUS_BORDER[trip.status],
@@ -3210,7 +3211,7 @@ function DayView({ trips, tagsById, collabsById, materialsById, onEdit, onDuplic
                       className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
                     >
                       {linha.map((t) => (
-                        <Card
+                        <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado}
                           key={t.id}
                           className={cn(
                             "p-3 cursor-pointer hover:border-primary/40 border-l-4",
@@ -4037,7 +4038,7 @@ function DetailView({
           </TableHeader>
           <TableBody>
             {filtered.map((t) => (
-              <TableRow key={t.id} className="cursor-pointer" onClick={() => onEdit(t)}>
+              <TableRow role="button" tabIndex={0} onKeyDown={ativarComTeclado} key={t.id} className="cursor-pointer" onClick={() => onEdit(t)}>
                 <TableCell>{fmtDate(t.scheduled_at)}</TableCell>
                 <TableCell>{toDisplayCase(nomeTransporte(t.car_number))}</TableCell>
                 <TableCell className="hidden md:table-cell">

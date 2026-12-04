@@ -131,6 +131,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRascunho, RascunhoAviso } from "@/hooks/useRascunho";
 import { SortableHead, useTableSort } from "@/components/SortableTableHead";
 import { AeroportoSelect } from "@/components/AeroportoSelect";
+import { ativarComTeclado } from "@/lib/teclado";
 
 export const Route = createFileRoute("/admin/passagens-aereas")({
   head: () => pageTitle("Passagens Aéreas"),
@@ -786,7 +787,7 @@ function OpcaoCard({
   onDelete?: () => void;
 }) {
   return (
-    <div
+    <div role="button" tabIndex={0} onKeyDown={ativarComTeclado}
       onClick={selecionavel ? onSelect : undefined}
       className={cn(
         "relative flex flex-col gap-1 rounded-lg border p-3 pr-8 text-xs transition-colors",

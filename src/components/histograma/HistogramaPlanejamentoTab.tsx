@@ -46,6 +46,7 @@ import {
   type PessoaHP,
   type StatusHP,
 } from "@/lib/histograma-planejamento";
+import { ativarComTeclado } from "@/lib/teclado";
 
 const VAZIO = "#f8fafc";
 
@@ -187,19 +188,19 @@ function GradeGeral({
         <table className="min-w-max border-collapse text-[10px]">
           <thead className="sticky top-0 z-20">
             <tr>
-              <th
+              <th role="button" tabIndex={0} onKeyDown={ativarComTeclado}
                 className="sticky left-0 z-30 bg-muted border border-border px-2 py-1.5 text-left font-medium min-w-[160px] cursor-pointer select-none hover:text-foreground"
                 onClick={() => toggleSort("colaborador")}
               >
                 <span className="inline-flex items-center gap-1">Colaborador{icone("colaborador")}</span>
               </th>
-              <th
+              <th role="button" tabIndex={0} onKeyDown={ativarComTeclado}
                 className="sticky left-[160px] z-30 bg-muted border border-border px-1.5 py-1.5 text-left font-medium min-w-[120px] max-w-[120px] cursor-pointer select-none hover:text-foreground"
                 onClick={() => toggleSort("funcao")}
               >
                 <span className="inline-flex items-center gap-1">Função{icone("funcao")}</span>
               </th>
-              <th
+              <th role="button" tabIndex={0} onKeyDown={ativarComTeclado}
                 className="sticky left-[280px] z-30 bg-muted border border-border px-1.5 py-1.5 text-left font-medium min-w-[90px] max-w-[90px] cursor-pointer select-none hover:text-foreground"
                 onClick={() => toggleSort("bsp")}
                 title="BSP atual no Planejamento de Embarque"

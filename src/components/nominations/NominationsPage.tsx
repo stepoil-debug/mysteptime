@@ -199,6 +199,7 @@ import {
   isStatusEmbarcado,
   type PlanejamentoEmbarqueRow,
 } from "@/components/histograma/PlanejamentoEmbarqueTab";
+import { ativarComTeclado } from "@/lib/teclado";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -3119,7 +3120,7 @@ function EquipeFormadaColumn({
         className={`flex-1 space-y-1.5 overflow-y-auto p-2 h-[calc(100dvh-230px)] min-h-[280px] transition-colors ${isOver ? "bg-primary/5" : ""}`}
       >
         {ordenadas.map((n) => (
-          <div
+          <div role="button" tabIndex={0} onKeyDown={ativarComTeclado}
             key={n.id}
             onClick={() => onOpen(n)}
             className="cursor-pointer animate-in fade-in zoom-in-95 rounded-md border bg-background p-2.5 text-xs shadow-sm duration-300 hover:shadow-md"
