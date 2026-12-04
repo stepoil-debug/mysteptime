@@ -28,6 +28,7 @@ import { EmptyStateRow } from "@/components/EmptyState";
 import { Plus, Trash2, ClipboardList, Send, RefreshCw } from "lucide-react";
 import { listSmartsheetBms, applyMedicaoToBm } from "@/lib/api/smartsheetBm.functions";
 import { useRascunho, RascunhoAviso } from "@/hooks/useRascunho";
+import { ativarComTeclado } from "@/lib/teclado";
 
 export type MedicaoTipo = "habitat" | "locacao" | "consumiveis" | "mob_desmob_materiais";
 
@@ -527,7 +528,7 @@ export function MedicaoTab({ tipo, titulo, smartsheetColumn, bmColumn, descricao
                 </TableHeader>
                 <TableBody>
                   {bmsFiltrados.map((b) => (
-                    <TableRow
+                    <TableRow role="button" tabIndex={0} onKeyDown={ativarComTeclado}
                       key={b.rowId}
                       className={`cursor-pointer ${bmSelecionado?.rowId === b.rowId ? "bg-primary/10" : ""}`}
                       onClick={() => setBmSelecionado(b)}

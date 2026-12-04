@@ -48,6 +48,7 @@ import {
   SCOPE_DOCUMENT_TYPES, SCOPE_BUCKET,
 } from "@/components/nominations/CreateNominationDialog";
 import { PmBmsTab } from "@/routes/pm/bms";
+import { ativarComTeclado } from "@/lib/teclado";
 
 type PmHomeSearch = { tab?: string };
 
@@ -718,7 +719,7 @@ function MinhasSolicitacoesTab() {
             const podeGerenciar = items.every((n) => n.current_status === "solicitacao");
             const confirmando = confirmDeleteKey === key;
             return (
-              <Card
+              <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado}
                 key={key}
                 className="p-4 cursor-pointer hover:shadow-md transition-shadow"
                 onClick={() => (items.length === 1 ? setSelected(items[0]) : setSelectedGroup(items))}

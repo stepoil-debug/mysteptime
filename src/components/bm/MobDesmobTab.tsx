@@ -32,6 +32,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { Plus, Trash2, Truck, Upload, Send, ChevronRight, ChevronDown, RefreshCw, BedDouble, Car, Percent, Undo2 } from "lucide-react";
 import { type BmMobDesmobCost, type MobDesmobCategoria, type TipoMarkup } from "@/lib/bm";
 import { listSmartsheetBms } from "@/lib/api/smartsheetBm.functions";
+import { ativarComTeclado } from "@/lib/teclado";
 
 interface SmartsheetBm {
   rowId: string;
@@ -906,7 +907,7 @@ export function MobDesmobTab({ bmEmGeracao = null, onAplicadoNoBmEmGeracao }: Mo
                 </div>
               </div>
 
-              <div
+              <div role="button" tabIndex={0} onKeyDown={ativarComTeclado}
                 className="grid cursor-pointer grid-cols-3 gap-2 text-xs"
                 onClick={() => setAbertos((p) => ({ ...p, [g.bsp]: !aberto }))}
               >
@@ -1243,7 +1244,7 @@ export function MobDesmobTab({ bmEmGeracao = null, onAplicadoNoBmEmGeracao }: Mo
                 </TableHeader>
                 <TableBody>
                   {bmsFiltrados.map((b) => (
-                    <TableRow key={b.rowId}
+                    <TableRow role="button" tabIndex={0} onKeyDown={ativarComTeclado} key={b.rowId}
                       className={`cursor-pointer ${bmSelecionado?.rowId === b.rowId ? "bg-primary/10" : ""}`}
                       onClick={() => setBmSelecionado(b)}>
                       <TableCell className="text-xs font-medium">{b.bmNumber}</TableCell>

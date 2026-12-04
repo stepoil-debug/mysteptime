@@ -47,6 +47,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRascunho, RascunhoAviso } from "@/hooks/useRascunho";
 import { SortableHead, useTableSort } from "@/components/SortableTableHead";
 import { NotaDebitoTab } from "@/components/despesasExtras/NotaDebitoTab";
+import { ativarComTeclado } from "@/lib/teclado";
 
 export const Route = createFileRoute("/admin/reembolsos")({ head: () => pageTitle("Despesas Extras"), component: DespesasExtrasPage });
 
@@ -656,7 +657,7 @@ function ReembolsoDialog({ open, onOpenChange, editing, periodosE, colaboradores
 // ─── Card mobile ─────────────────────────────────────────────────────────────
 function ReembolsoCard({ r, onOpen }: { r: Reembolso; onOpen: () => void }) {
   return (
-    <Card className="cursor-pointer space-y-1.5 p-3" onClick={onOpen}>
+    <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado} className="cursor-pointer space-y-1.5 p-3" onClick={onOpen}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-sm font-medium">{r.colaborador_beneficiario.join(", ")}</span>
         <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">{r.codigo}</span>
@@ -811,7 +812,7 @@ function ReembolsosTab() {
               {filtradas.length === 0 ? (
                 <EmptyStateRow colSpan={6} icon={Wallet} title="Nenhuma solicitação encontrada" />
               ) : filtradas.map((r) => (
-                <TableRow key={r.id} className="cursor-pointer" onClick={() => { setEditing(r); setDialogOpen(true); }}>
+                <TableRow role="button" tabIndex={0} onKeyDown={ativarComTeclado} key={r.id} className="cursor-pointer" onClick={() => { setEditing(r); setDialogOpen(true); }}>
                   <TableCell className="font-mono text-xs">{r.codigo}</TableCell>
                   <TableCell>{r.unidade}</TableCell>
                   <TableCell>

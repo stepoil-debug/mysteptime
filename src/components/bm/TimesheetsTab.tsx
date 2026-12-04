@@ -17,6 +17,7 @@ import { CalendarRange, CheckCircle2, ChevronRight, CircleAlert, Download, Rotat
 import { selectAllPagesSequential, selectInChunks } from "@/lib/supabasePaginate";
 import { EVENTOS_DIA, computeHorasDia, suggestAdicionalNoturno } from "@/lib/timesheetOffshore";
 import { cn } from "@/lib/utils";
+import { ativarComTeclado } from "@/lib/teclado";
 
 // Cópia dos dias do Timesheet Offshore dentro do BM. Tudo o que é editado aqui vive só em
 // bm_timesheet_dias — nunca volta pro timesheet_dias original.
@@ -499,7 +500,7 @@ export function TimesheetsTab() {
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {bsps.map((b) => (
-              <Card
+              <Card role="button" tabIndex={0} onKeyDown={ativarComTeclado}
                 key={b.key}
                 onClick={() => { setColaboradorAberto(null); setBspSelecionada(b.key === bspSelecionada ? null : b.key); }}
                 className={cn(
